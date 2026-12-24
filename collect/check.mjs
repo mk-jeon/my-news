@@ -1,7 +1,7 @@
 // 오프라인 셀프체크: npm run check
 import assert from 'node:assert/strict';
 import { parseRss, parseTrending, parseYoutube, clean, fmtViews, anissiaItem, parseSeries, findOrigin, tasteScore, kevItems, WATCH } from './sources.mjs';
-import { needsKo } from './translate.mjs';
+import { needsKo, parseOpencode } from './translate.mjs';
 
 const rss = parseRss(`<rss><channel><item><title>RTX 6090 &amp; more</title><link>https://x.com/a</link>
 <pubDate>Wed, 05 Nov 2026 01:00:00 GMT</pubDate><description><![CDATA[<p>Big <b>news</b></p><img src="https://x.com/i.jpg">]]></description></item>
@@ -51,5 +51,11 @@ const kv = kevItems({ vulnerabilities: [
   { cveID: 'CVE-2025-9', vendorProject: 'Old', product: 'P', vulnerabilityName: 'v', dateAdded: '2026-10-01', shortDescription: 'y' }] }, now);
 assert.deepEqual([kv.length, kv[0].url, kv[0].meta], [1, 'https://nvd.nist.gov/vuln/detail/CVE-2026-1', 'CVE-2026-1 · 랜섬웨어 악용']);
 assert.ok(WATCH.test(kv[0].title) && !WATCH.test('Oracle 제품 보안 업데이트 권고'));
+
+// 번역 출력: 개수가 다르면 버리고, 빈 칸은 null
+const oc = (t) => '{"type":"step_start"}\n' + JSON.stringify({ type: 'text', part: { text: t } });
+assert.deepEqual(parseOpencode(oc('```json\n["가"," "]\n```'), 2), ['가', null]);
+assert.throws(() => parseOpencode(oc('["가"]'), 2), /개수/);
+assert.throws(() => parseOpencode('', 1));
 
 console.log('check ok');

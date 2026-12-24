@@ -10,7 +10,6 @@
 ## Secrets
 | 이름 | 용도 |
 |---|---|
-| `GEMINI_API_KEY` | 영→한 번역 (없으면 Google 번역 무키 엔드포인트로 대체) |
 | `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | 웹 푸시 서명. 공개키는 `docs/app.js` 에도 있음 |
 | `PUSH_SUBSCRIPTIONS` | 앱 설정 → "알림 켜기"에서 나온 JSON (여러 기기면 배열) |
 

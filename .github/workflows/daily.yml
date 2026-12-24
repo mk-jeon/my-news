@@ -38,9 +38,11 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run check
-      - run: npm run collect
+      - run: npm i -g opencode-ai@1.19.1 # 무료 번역용. 설치가 안 되면 Google 번역으로 넘어간다
+        continue-on-error: true
+        timeout-minutes: 3
+      - run: npm run collect || NO_OPENCODE=1 npm run collect # 번역 때문에 죽어도 뉴스는 나오게
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PUSH_SUBSCRIPTIONS: ${{ secrets.PUSH_SUBSCRIPTIONS }}
       - name: 날짜별 데이터 커밋 (아카이브 + 60일 비활성 cron 정지 방지)
         run: |
